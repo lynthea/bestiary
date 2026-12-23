@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>The bestiary</title>
+    <meta name="description" content="Game prototype: a book that turns monsters to ink, and lets you call them out of its pages." />
+    <meta property="og:title" content="The bestiary" />
+    <meta property="og:description" content="Game prototype: a book that turns monsters to ink, and lets you call them out of its pages." />
+    <meta name="robots" content="noindex" />
+    <script type="module" crossorigin src="./assets/bestiary-BfQfKjP6.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/bestiary-RxZOY70H.css">
+  </head>
+  <body>
+    <main id="app">
+      <section id="stage">
+        <canvas id="view" aria-label="3D view. Drag to turn it, scroll or pinch to zoom."></canvas>
+        <div id="views" class="pills float" role="group" aria-label="View">
+          <button type="button" data-view="full" aria-pressed="true">The book</button>
+          <button type="button" data-view="catch" aria-pressed="false">The catch</button>
+        </div>
+        <div id="reel" class="float" hidden>
+          <div id="marks" class="pills" role="group" aria-label="Moments"></div>
+          <div class="line">
+            <button type="button" id="pause" aria-pressed="false" aria-label="Pause">
+              <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path class="i-pause" d="M7 5h3v14H7zM14 5h3v14h-3z" /><path class="i-play" d="M8 5l11 7-11 7z" /></svg>
+            </button>
+            <input type="range" id="time" min="0" max="12" step="0.01" value="0" aria-label="Moment of the scene" />
+          </div>
+        </div>
+        <div id="leafing" class="float" hidden>
+          <button type="button" id="before" aria-label="Page before"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg></button>
+          <button type="button" id="call" class="primary"></button>
+          <button type="button" id="after" aria-label="Next page"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg></button>
+        </div>
+        <p id="loading">Opening the book…</p>
+      </section>
+      <aside id="panel">
+        <header>
+          <p class="kicker">Game prototype</p>
+          <h1>The bestiary</h1>
+          <p class="lede">A book that turns monsters to ink, and lets you call them out of its pages. Work in progress.</p>
+        </header>
+        <section id="inside" hidden>
+          <h2>In the book</h2>
+          <div id="residents" role="group" aria-label="In the book"></div>
+        </section>
+        <section id="ways" hidden>
+          <h2>When it fights</h2>
+          <div class="grid" id="wayList" role="group" aria-label="When it fights"></div>
+        </section>
+        <section id="ending" hidden>
+          <h2>How it ends</h2>
+          <div class="grid" role="group" aria-label="How it ends">
+            <button type="button" data-out="held" aria-pressed="true">It is caught</button>
+            <button type="button" data-out="free" aria-pressed="false">It breaks free</button>
+          </div>
+        </section>
+        <section id="where" hidden>
+          <h2>Place</h2>
+          <div class="grid" role="group" aria-label="Place">
+            <button type="button" data-place="region" aria-pressed="true">Sunscar Plains</button>
+            <button type="button" data-place="studio" aria-pressed="false">Studio</button>
+          </div>
+        </section>
+        <article id="about">
+          <p id="how"></p>
+        </article>
+        <p class="hint">The person is a stand-in without a face, only there for size.</p>
+      </aside>
+    </main>
+  </body>
+</html>
