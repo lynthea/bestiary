@@ -4,20 +4,22 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>The bestiary</title>
-    <meta name="description" content="Game prototype: a book that turns monsters to ink, and lets you call them out of its pages." />
+    <meta name="description" content="Game prototype: a book that turns monsters to ink, lets you call them out of its pages, and hangs at your belt." />
     <meta property="og:title" content="The bestiary" />
-    <meta property="og:description" content="Game prototype: a book that turns monsters to ink, and lets you call them out of its pages." />
+    <meta property="og:description" content="Game prototype: a book that turns monsters to ink, lets you call them out of its pages, and hangs at your belt." />
     <meta name="robots" content="noindex" />
-    <script type="module" crossorigin src="./assets/bestiary-Bcj3zWYw.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/bestiary-CjZckbz5.css">
+    <script type="module" crossorigin src="./assets/bestiary-DnTrjib4.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/bestiary-qFwq9QdZ.css">
   </head>
   <body>
     <main id="app">
       <section id="stage">
         <canvas id="view" aria-label="3D view. Drag to turn it, scroll or pinch to zoom."></canvas>
-        <div id="views" class="pills float" role="group" aria-label="View">
+        <div id="views" class="pills wrap float" role="group" aria-label="View">
           <button type="button" data-view="full" aria-pressed="true">The book</button>
           <button type="button" data-view="catch" aria-pressed="false">The catch</button>
+          <button type="button" data-view="tiers" aria-pressed="false">Rarities</button>
+          <button type="button" data-view="shelf" aria-pressed="false">Bookshelf</button>
         </div>
         <div id="reel" class="float" hidden>
           <div id="marks" class="pills" role="group" aria-label="Moments"></div>
@@ -28,22 +30,66 @@
             <input type="range" id="time" min="0" max="12" step="0.01" value="0" aria-label="Moment of the scene" />
           </div>
         </div>
-        <div id="leafing" class="float" hidden>
-          <button type="button" id="before" aria-label="Page before"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg></button>
-          <button type="button" id="call" class="primary"></button>
-          <button type="button" id="after" aria-label="Next page"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg></button>
+        <div id="leafing" class="float bar" hidden>
+          <p class="note" role="status" hidden></p>
+          <div class="pills">
+            <button type="button" id="mark"></button>
+            <button type="button" id="belt"></button>
+          </div>
+          <div class="line">
+            <button type="button" id="before" aria-label="Page before"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg></button>
+            <button type="button" id="call" class="primary"></button>
+            <button type="button" id="after" aria-label="Next page"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg></button>
+          </div>
         </div>
+        <div id="trading" class="float bar" hidden>
+          <p class="note" role="status" hidden></p>
+          <div class="pills">
+            <button type="button" id="along"></button>
+            <button type="button" id="pack"></button>
+          </div>
+          <div class="line" id="between">
+            <button type="button" id="give"><span></span><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" /></svg></button>
+            <button type="button" id="switch">Swap</button>
+            <button type="button" id="take"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20 12H5M11 6l-6 6 6 6" /></svg><span></span></button>
+          </div>
+        </div>
+        <div id="tiertags" class="tags" hidden></div>
         <p id="loading">Opening the book…</p>
       </section>
       <aside id="panel">
         <header>
           <p class="kicker">Game prototype</p>
           <h1>The bestiary</h1>
-          <p class="lede">A book that turns monsters to ink, and lets you call them out of its pages. Work in progress.</p>
+          <p class="lede">A book that turns monsters to ink, lets you call them out of its pages, and hangs at your belt. Work in progress.</p>
         </header>
+        <section id="marked" hidden>
+          <h2>Bookmarks <output id="used"></output></h2>
+          <div id="ribbons" role="group" aria-label="Bookmarks"></div>
+        </section>
         <section id="inside" hidden>
-          <h2>In the book</h2>
-          <div id="residents" role="group" aria-label="In the book"></div>
+          <h2>In the book <output id="held"></output></h2>
+          <div id="residents" class="folk" role="group" aria-label="In the book"></div>
+        </section>
+        <section id="tierlist" hidden>
+          <h2>Five kinds of book</h2>
+          <div id="ranks" class="tomes" role="group" aria-label="Kinds of book"></div>
+        </section>
+        <section id="shelved" hidden>
+          <h2>In the shelf</h2>
+          <div id="places" class="tomes" role="group" aria-label="Books in the shelf"></div>
+        </section>
+        <section id="both" hidden>
+          <div>
+            <h2 id="left-name"></h2>
+            <p class="hint" id="left-pages"></p>
+            <div id="left-folk" class="folk" role="group" aria-labelledby="left-name"></div>
+          </div>
+          <div>
+            <h2 id="right-name"></h2>
+            <p class="hint" id="right-pages"></p>
+            <div id="right-folk" class="folk" role="group" aria-labelledby="right-name"></div>
+          </div>
         </section>
         <section id="hunted" hidden>
           <h2>Who is caught</h2>
