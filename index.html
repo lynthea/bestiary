@@ -8,8 +8,8 @@
     <meta property="og:title" content="The bestiary" />
     <meta property="og:description" content="Game prototype: a book that turns monsters to ink, and lets you call them out of its pages." />
     <meta name="robots" content="noindex" />
-    <script type="module" crossorigin src="./assets/bestiary-BqgfkhGT.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/bestiary-RxZOY70H.css">
+    <script type="module" crossorigin src="./assets/bestiary-Bcj3zWYw.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/bestiary-CjZckbz5.css">
   </head>
   <body>
     <main id="app">
@@ -45,6 +45,10 @@
           <h2>In the book</h2>
           <div id="residents" role="group" aria-label="In the book"></div>
         </section>
+        <section id="hunted" hidden>
+          <h2>Who is caught</h2>
+          <div class="grid three" id="prey" role="group" aria-label="Who is caught"></div>
+        </section>
         <section id="ending" hidden>
           <h2>How it ends</h2>
           <div class="grid" role="group" aria-label="How it ends">
@@ -61,6 +65,7 @@
         </section>
         <article id="about">
           <p id="how"></p>
+          <p id="fight" hidden></p>
         </article>
         <p class="hint">The person is a stand-in without a face, only there for size.</p>
       </aside>
